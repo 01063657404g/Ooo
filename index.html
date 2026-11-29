@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة ببساطة – اختبارات محاكية لتخصص علوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--surface2:#eef3fb;--line:#dde5f1;--text:#0f1b33;--muted:#5d6b85;--pri:#1f5bff;--pri2:#0b3fd1;--pri-soft:#e6eeff;--acc:#f5a524;--ok:#12a36b;--ok-soft:#e1f6ee;--bad:#e0443a;--bad-soft:#fde8e6;--shadow:0 10px 30px rgba(31,91,255,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1120;--surface:#111b30;--surface2:#16233d;--line:#243653;--text:#eaf0fb;--muted:#94a6c4;--pri:#5b8aff;--pri2:#3d6bf0;--pri-soft:#162a52;--acc:#fbbf3c;--ok:#35c98e;--ok-soft:#12372b;--bad:#ff6b60;--bad-soft:#3d1c1a;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1120;--surface:#111b30;--surface2:#16233d;--line:#243653;--text:#eaf0fb;--muted:#94a6c4;--pri:#5b8aff;--pri2:#3d6bf0;--pri-soft:#162a52;--acc:#fbbf3c;--ok:#35c98e;--ok-soft:#12372b;--bad:#ff6b60;--bad-soft:#3d1c1a;--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;line-height:1.8}
+h1,h2,h3,.cairo{font-family:'Cairo','Tajawal',sans-serif;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font:900 22px 'Cairo';box-shadow:var(--shadow)}
+.logo b{font:800 19px 'Cairo';display:block;line-height:1.1}.logo small{color:var(--muted);font-size:11.5px}
+nav.links{display:flex;gap:6px}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 12px;border-radius:10px}
+nav.links a:hover{background:var(--pri-soft);color:var(--pri)}
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--pri)}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#04230f;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:12px;white-space:nowrap}
+.wa svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:760px){nav.links{display:none}.wa span{display:none}.wa{padding:11px}}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:34px}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--pri-soft);color:var(--pri);font-weight:800;font-size:13px;padding:6px 14px;border-radius:99px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.35;font-weight:900;margin:14px 0}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 24px;max-width:560px}
+.btn{font:800 15.5px 'Cairo';border:0;border-radius:13px;padding:14px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:var(--shadow)}
+.btn-line{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.panel-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:17px;margin-bottom:14px}
+.mini{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-weight:700;font-size:14.5px}
+.mini:last-child{border:0}
+.mini i{font-style:normal;width:36px;height:36px;border-radius:10px;background:var(--pri-soft);display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 52px}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{font:900 28px 'Cairo';color:var(--pri);display:block}.stat span{color:var(--muted);font-size:13px;font-weight:700}
+section{margin-bottom:56px}
+.sec-h{text-align:center;margin-bottom:26px}.sec-h h2{font-size:28px;font-weight:900}.sec-h p{color:var(--muted);margin:6px 0 0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat .panel-card{box-shadow:none}.feat h3{font-size:17px;margin:10px 0 4px}.feat p{color:var(--muted);margin:0;font-size:14.5px}
+.feat .ic{width:48px;height:48px;border-radius:14px;background:var(--pri-soft);display:grid;place-items:center;font-size:22px}
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.exam{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.exam:hover{border-color:var(--pri);transform:translateY(-3px);box-shadow:var(--shadow)}
+.exam .n{width:46px;height:46px;border-radius:14px;background:var(--pri-soft);color:var(--pri);font:900 21px 'Cairo';display:grid;place-items:center}
+.exam h3{font-size:18px}.exam .meta{color:var(--muted);font-size:13.5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{background:var(--surface2);color:var(--muted);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.exam .score{color:var(--ok);font-weight:800;font-size:13.5px;min-height:22px}
+.exam .btn{width:100%;text-align:center;margin-top:auto}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.person{display:flex;gap:14px;align-items:center}
+.person .av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#f08a1c);color:#2b1a00;display:grid;place-items:center;font:900 22px 'Cairo'}
+.person b{font:800 17px 'Cairo';display:block}.person span{color:var(--muted);font-size:13.5px}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:13.5px}
+footer b{color:var(--text)}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(37,211,102,.45)}
+.fab svg{width:28px;height:28px;fill:#04230f}
+.overlay{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;display:none}
+.overlay.show{display:block}
+.modal-bg{position:fixed;inset:0;z-index:120;background:rgba(8,15,30,.6);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);border-radius:24px;max-width:440px;width:100%;padding:28px;text-align:center;border:1px solid var(--line)}
+.modal .yt{width:70px;height:70px;border-radius:20px;background:#ff0033;margin:0 auto 14px;display:grid;place-items:center}
+.modal .yt svg{width:34px;height:34px;fill:#fff}
+.modal h3{font-size:21px;margin-bottom:6px}.modal p{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+.modal .btn{width:100%;margin-bottom:10px}.modal small{color:var(--muted);font-size:12px;display:block}
+.qwrap{max-width:720px;margin:0 auto;padding:22px 18px 50px}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.qtop .q{font:800 15px 'Cairo';color:var(--pri)}
+.tm{display:flex;align-items:center;gap:8px;font:900 18px 'Cairo'}.tm.warn{color:var(--bad)}
+.bar{height:7px;background:var(--surface2);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.bar.t i{background:var(--ok);transition:width 1s linear}.bar.t.warn i{background:var(--bad)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.qcard::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='130'%3E%3Ctext x='115' y='65' text-anchor='middle' transform='rotate(-25 115 65)' font-family='Cairo,Tajawal,Tahoma,sans-serif' font-weight='800' font-size='21' fill='%231f5bff' fill-opacity='.10'%3E%D9%85%D9%86%D8%B5%D8%A9 %D8%A8%D8%A8%D8%B3%D8%A7%D8%B7%D8%A9%3C/text%3E%3C/svg%3E");background-size:230px 130px}
+.qcard>*{position:relative;z-index:1}
+.qtext{font:800 20px/1.8 'Cairo';margin-bottom:18px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid color-mix(in srgb,var(--text) 38%,var(--surface));border-radius:12px;padding:8px 12px;margin-bottom:8px;cursor:pointer;font-weight:500;font-size:15px;line-height:1.6}
+.opt:hover{border-color:var(--pri);background:var(--pri-soft)}
+.opt b{width:26px;height:26px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font:800 12px 'Cairo';flex-shrink:0;color:var(--muted)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.lock{pointer-events:none}
+.res{text-align:center}
+.ring{width:170px;height:170px;border-radius:50%;margin:10px auto 16px;background:conic-gradient(var(--pri) calc(var(--p)*1%),var(--surface2) 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--surface)}
+.ring b{position:relative;font:900 36px 'Cairo'}
+.rv{display:none;text-align:right;margin-top:24px}.rv.show{display:block}
+.ri{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:14.5px}
+.ri .a{color:var(--ok);font-weight:700}.ri .a.x{color:var(--bad)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><div class="mark">ب</div><div><b>منصة ببساطة</b><small>اختبارات محاكية</small></div></a>
+  <nav class="links"><a href="#top">الرئيسية</a><a href="#exams">الاختبارات</a><a href="#features">المميزات</a><a href="#about">عن المنصة</a></nav>
+  <div class="actions">
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع" title="تبديل الوضع الفاتح / الداكن">🌙</button>
+    <a class="wa" href="https://wa.me/201505191893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-3.7-.9-3.2-1.4-5.2-4.6-5.4-4.8-.1-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>01505191893</span></a>
+  </div>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">🎓 تخصص علوم · الجهاز المركزي للتنظيم والإدارة</span>
+      <h1>منصة <em>ببساطة</em> للاختبارات المحاكية الاحترافية</h1>
+      <p>5 اختبارات متكاملة ونموذج متقدم بأسئلة صعبة، بنفس نظام الاختبار الفعلي: 30 سؤالًا لكل اختبار، و30 ثانية لكل سؤال، مع نتيجة فورية ومراجعة كاملة للإجابات.</p>
+      <div class="cta"><a class="btn btn-pri" href="#exams">ابدأ الاختبار الآن</a><a class="btn btn-line" href="https://wa.me/201505191893" target="_blank" rel="noopener">تواصل معنا</a></div>
+    </div>
+    <div class="panel-card hero-card">
+      <h3>ماذا يغطي الاختبار؟ (تخصص علوم)</h3>
+      <div class="mini"><i>⚗️</i>كيمياء (عضوية وعامة)</div>
+      <div class="mini"><i>🧬</i>أحياء</div>
+      <div class="mini"><i>⚡</i>فيزياء</div>
+          </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>اختبارات</span></div>
+    <div class="stat"><b>30</b><span>سؤال في الاختبار</span></div>
+    <div class="stat"><b>30 ث</b><span>لكل سؤال</span></div>
+    <div class="stat"><b id="bankN">240</b><span>سؤال في البنك</span></div>
+  </div>
+
+  <section id="exams">
+    <div class="sec-h"><h2>الاختبارات</h2><p>اختر اختبارًا وابدأ المحاكاة</p></div>
+    <div class="exams" id="examGrid"></div>
+  </section>
+
+  <section id="features">
+    <div class="sec-h"><h2>لماذا ببساطة؟</h2></div>
+    <div class="feat">
+      <div class="panel-card"><div class="ic">⏱️</div><h3>نفس ضغط الوقت</h3><p>عداد تنازلي 30 ثانية لكل سؤال وانتقال تلقائي مثل الاختبار الحقيقي.</p></div>
+      <div class="panel-card"><div class="ic">📊</div><h3>نتيجة ومراجعة فورية</h3><p>نسبة مئوية وشرح للأسئلة الخاطئة مع الإجابة الصحيحة.</p></div>
+      <div class="panel-card"><div class="ic">🔀</div><h3>أسئلة متجددة</h3><p>ترتيب الأسئلة والاختيارات عشوائي في كل محاولة.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-h"><h2>عن المنصة</h2><p>إعداد نخبة من المعلمين المتخصصين</p></div>
+    <div class="about">
+      <div class="panel-card person"><div class="av">م</div><div><b>مستر محمد سيد</b><span>إعداد وتجميع الأسئلة</span></div></div>
+      <div class="panel-card person"><div class="av">ن</div><div><b>مس نورهان إبراهيم</b><span>إعداد وتجميع الأسئلة</span></div></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>منصة ببساطة</b> · إعداد مستر محمد سيد ومس نورهان إبراهيم</p>
+  <p>للتواصل واتساب: <a href="https://wa.me/201505191893" style="color:var(--pri);font-weight:800" target="_blank" rel="noopener">01505191893</a></p>
+  <p>اختبارات تدريبية محاكية، وليست صادرة رسميًا عن الجهاز المركزي للتنظيم والإدارة.</p>
+</div></footer>
+
+<a class="fab" href="https://wa.me/201505191893" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-3.7-.9-3.2-1.4-5.2-4.6-5.4-4.8-.1-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg></a>
+
+<div class="modal-bg" id="gate"><div class="modal">
+  <div class="yt"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></div>
+  <h3>اشترك أولًا لبدء الاختبار</h3>
+  <p>ادعم القناة بالاشتراك ثم ارجع واضغط «تم الاشتراك» لفتح الاختبار.</p>
+  <a class="btn btn-pri" id="subLink" href="https://youtube.com/@mobesoo-s?si=1jxQ_p2khWhlVVf_" target="_blank" rel="noopener">اشترك في القناة</a>
+  <button class="btn btn-line" id="subDone">✅ تم الاشتراك – ابدأ الاختبار</button>
+  <small>يعتمد الفتح على تأكيدك، ولا يمكن للمنصة التحقق تلقائيًا من الاشتراك.</small>
+  <button class="btn" id="gateClose" style="background:none;color:var(--muted);padding:8px;margin-top:6px">إلغاء</button>
+</div></div>
+
+<div class="overlay" id="quiz">
+  <div class="qwrap" id="qView">
+    <div class="qtop"><span class="q" id="qc"></span><div class="tm" id="tm"><span>⏱</span><span id="tn">30</span></div></div>
+    <div class="bar"><i id="pf"></i></div><div class="bar t" id="tb"><i id="tf" style="width:100%"></i></div>
+    <div class="qcard"><div class="qtext" id="qt"></div><div id="opts"></div></div>
+  </div>
+  <div class="qwrap res hidden" id="rView">
+    <div class="panel-card">
+      <h2 id="rTitle">النتيجة</h2>
+      <div class="ring" id="ring" style="--p:0"><b id="rp">0%</b></div>
+      <h3 id="rMsg"></h3><p id="rSub" style="color:var(--muted)"></p>
+      <div class="cta" style="justify-content:center"><button class="btn btn-pri" id="rvBtn">مراجعة الإجابات</button><button class="btn btn-line" id="homeBtn">العودة للاختبارات</button></div>
+      <div class="rv" id="rv"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const RAW=`الألكانات تعتبر مركبات|مشبعة|غير مشبعة|عطرية|كحولية
+القانون العام للألكانات هو|CnH2n+2|CnH2n|CnH2n-2|CnH2n+1
+القانون العام للألكينات هو|CnH2n|CnH2n+2|CnH2n-2|CnH2n+4
+المركب C4H10 ينتمي إلى|الألكانات|الألكينات|الألكاينات|الكحولات
+المركب C2H4 ينتمي إلى|الألكينات|الألكانات|الألكاينات|الكحولات
+يحتوي الألكين على|رابطة ثنائية واحدة على الأقل|رابطة أحادية فقط|رابطة ثلاثية|لا يحتوي على روابط
+التفاعل المميز للألكينات هو|الإضافة|الإحلال|التعادل|الأكسدة فقط
+التفاعل المميز للألكانات هو|الإحلال|الإضافة|البلمرة|التعادل
+المركب الذي يزيل لون ماء البروم هو|الإيثين|الميثان|الإيثان|البروبان
+سبب إزالة الألكينات للون البروم أنها|غير مشبعة وتحتوي رابطة ثنائية|مشبعة|تحتوي أكسجين|تحتوي نيتروجين
+أكثر المركبات نشاطا كيميائيا|الألكينات|الألكانات|كلاهما متساوٍ|لا شيء مما سبق
+عند احتراق الألكانات احتراقًا كاملًا ينتج|CO2 + H2O|CO فقط|كربون فقط|H2 فقط
+عدد ذرات الهيدروجين في C5H12|12|10|14|16
+عدد ذرات الهيدروجين في C6H12|12|10|14|16
+عند احتراق الألكانات احتراقًا غير كامل يتكون|CO أو C (سناج) مع H2O|CO2 وH2O فقط|H2 فقط|O2 فقط
+الألكينات تزيل لون البروم بسبب|الرابطة الثنائية|الرابطة الأحادية|ذوبانها في الماء|كونها غازًا
+أيزومر للبنتان هو|2-ميثيل بيوتان|البروبان|الإيثين|البيوتان العادي
+عند تعريض الميثان لغاز الكلور في وجود الضوء يتكون|كلوروميثان|كلوروإيثان|إيثين|ميثانول
+المركب الذي يحتاج مولين هيدروجين ليتحول لألكان|البروباين|الإيثين|البروبين|البيوتين
+عدد أيزومرات المركب C5H12 يساوي|3|2|4|5
+المركب الذي يزيل لون محلول البرمنجنات المخفف|الإيثين|الإيثان|البروبان|الميثان
+الصيغة العامة CnH2n+2 تدل على|ألكان|ألكين|ألكاين|كحول
+السبب الرئيسي لحدوث تفاعلات الإضافة في الألكينات|وجود رابطة ثنائية قابلة للكسر|وجود روابط أحادية|ارتفاع درجة الغليان|انخفاض الكتلة الجزيئية
+المركب الذي يحتوي رابطة ثنائية واحدة فقط|الإيثين|الإيثاين|البنزين|الميثان
+عند هدرجة البروبين يكون الناتج|البروبان|البروباين|البروبانول|البروبينول
+المركب الذي يحقق القانون العام CnH2n|C4H8|C4H10|C5H12|C6H14
+مركب هيدروكربوني يحتوي 10 ذرات هيدروجين ويزيل لون ماء البروم فصيغته|C5H10|C5H12|C4H10|C6H14
+لا يعد أيزومرًا للمركب C5H12|البنتين|2-ميثيل بيوتان|2،2-ثنائي ميثيل بروبان|البنتان العادي
+يُكوّن أكبر عدد من نواتج الإحلال الأحادي بالكلور|البيوتان|الميثان|الإيثان|البروبان
+المركب ذو الصيغة C8H18 ينتمي إلى|الألكانات|الألكينات|الألكاينات|الكحولات
+أول مركب عضوي تم تحضيره في المعمل هو|اليوريا|الميثان|الإيثانول|البنزين
+عدد الأيزومرات الأولية للمركب C4H9NH2|4|2|3|5
+البنزين يفضل تفاعلات|الإحلال (الاستبدال)|الإضافة|الاحتراق فقط|التفكك
+مجموعة الميثيل (-CH3) تعتبر|مانحة للإلكترونات|ساحبة للإلكترونات|متعادلة|لا شيء مما سبق
+مجموعة النيترو (-NO2) تعتبر|ساحبة للإلكترونات|مانحة للإلكترونات|متعادلة|لا شيء مما سبق
+مجموعة النيترو توجه الاستبدال إلى|ميتا|أورثو|بارا|أورثو وبارا
+حمض البنزويك ينتج من أكسدة|التولوين|البنزين|الإيثان|الفينول
+من الأحماض ثنائية الكربوكسيل|حمض الفثاليك|حمض الأسيتيك|حمض البنزويك|حمض الفورميك
+أيزومر الألكان يعد من|أيزومر سلاسل (بنائي)|أيزومر وظيفي|أيزومر موضعي|أيزومر فراغي
+الرابطة C-Cl تسمى|رابطة تساهمية قطبية|رابطة أيونية|رابطة فلزية|رابطة هيدروجينية
+تفاعلات أملاح الديازونيوم بالإنجليزية تسمى|Coupling Reaction|Elimination Reaction|Addition Reaction|Substitution Reaction
+النيوكليوفيل هو|سالب الشحنة أو غني بالإلكترونات|موجب الشحنة|متعادل|معدن
+الإلكتروفيل هو|موجب الشحنة أو فقير بالإلكترونات|سالب الشحنة|متعادل|لا فلز
+من المركبات ثنائية الكربوكسيل|حمض السكسينيك|حمض الأسيتيك|الإيثانول|الميثان
+المستوى الرئيسي (L) يتسع لـ|8 إلكترونات|2 إلكترون|18 إلكترونًا|32 إلكترونًا
+العنصر اللازم لتكوين هرمون الثيروكسين|اليود|الحديد|الكالسيوم|الصوديوم
+البار يساوي|10^5 باسكال|10^3 باسكال|10^4 باسكال|10^6 باسكال
+1 نيوتن يساوي|10^5 داين|10 داين|10^3 داين|10^6 داين
+الحركة الاهتزازية هي|حركة دورية تتكرر حول موضع الاتزان|حركة في خط مستقيم بسرعة ثابتة|حركة دائرية|حركة عشوائية
+الموجة الطولية تتكون من|تضاغطات وتخلخلات|قمم وقيعان فقط|عقد وبطون|لا شيء مما سبق
+في العلاقة C=1/(2πfXc) فإن Xc يمثل|المفاعلة السعوية|المقاومة|المفاعلة الحثية|فرق الجهد
+إذا قطع جسم مسافة معينة في زمن معلوم فإن السرعة تساوي|المسافة ÷ الزمن|الزمن ÷ المسافة|المسافة × الزمن|الزمن × الزمن
+ميل منحنى (السرعة-الزمن) لجسم يتحرك بسرعة منتظمة يساوي|صفر|1|موجب|سالب
+قوة أثرت على جسم كتلته 2 كجم فأكسبته عجلة 3 م/ث² فإن القوة تساوي|6 نيوتن|5 نيوتن|8 نيوتن|9 نيوتن
+الفوتون هو|جسيم عديم الكتلة يحمل طاقة الضوء|إلكترون|بروتون|نيوترون
+الجهاز الذي يقيس الأطوال الموجية بدقة هو|المطياف (Spectrometer)|الميكروسكوب|الأميتر|الفولتميتر
+وحدة قياس الفيض المغناطيسي هي|ويبر (Weber)|تسلا|نيوتن|جول
+جسم قطع 80 مترًا في 10 ثوانٍ فإن سرعته تساوي|8 م/ث|6 م/ث|10 م/ث|12 م/ث
+أعلى كثافة للماء تكون عند|4 درجة مئوية|صفر مئوية|25 درجة مئوية|100 درجة مئوية
+4 درجة مئوية تساوي|277 كلفن|273 كلفن|280 كلفن|300 كلفن
+وحدة قياس القوة في النظام الإنجليزي هي|رطل (Pound)|نيوتن|كيلوجرام|داين
+الجسم الساقط سقوطًا حرًا تكون عجلته|ثابتة وتساوي عجلة الجاذبية الأرضية|صفرًا|متغيرة|تساوي السرعة
+حيود الضوء هو|انحراف الضوء حول الحواف والفتحات الضيقة|انعكاس الضوء|انكسار الضوء|امتصاص الضوء
+وحدة قياس القوة هي|النيوتن|الجول|الواط|الكيلوجرام
+وحدة قياس الشغل هي|الجول|النيوتن|الواط|الباسكال
+وحدة قياس القدرة هي|الواط|الجول|النيوتن|هنري
+سبب ظاهرة السراب هو|انكسار الضوء|انعكاس الضوء|تشتت الضوء|حيود الضوء
+تحلل الضوء الأبيض إلى ألوانه يسمى|تشتت الضوء|انكسار الضوء|حيود الضوء|امتصاص الضوء
+وحدة شدة الصوت هي|ديسيبل (dB)|هرتز|نيوتن|جول
+وحدة المقاومة النوعية هي|أوم.متر (Ω·m)|أوم|فولت|أمبير
+1 ديسيمتر يساوي|0.1 متر|10 أمتار|100 متر|0.01 متر
+معامل يونج يعتمد على|طول السلك ومساحة مقطعه والاستطالة|درجة الحرارة فقط|اللون|الوزن فقط
+الزمن الدوري يساوي|الزمن ÷ عدد الذبذبات|عدد الذبذبات ÷ الزمن|التردد × الزمن|1 ÷ الزمن
+عدد الذبذبات=15 والزمن=30 ثانية فإن الزمن الدوري|2 ثانية|0.5 ثانية|1 ثانية|3 ثوانٍ
+المفاعلة السعوية تُحسب من العلاقة|XC=1/(2πfC)|XL=2πfL|R=V/I|P=VI
+إذا زاد التردد فإن المفاعلة السعوية|تقل|تزداد|لا تتغير|تساوي صفرًا
+إذا زادت السعة C فإن المفاعلة السعوية|تقل|تزداد|لا تتغير|تنعدم
+لحساب المقاومة باستخدام قانون أوم|م = ج ÷ ت|م = ج × ت|م = ت ÷ ج|م = ج + ت
+لحساب كثافة جسم مغمور في سائل|الكثافة = الكتلة ÷ الحجم المزاح|الكثافة = الحجم ÷ الكتلة|الكثافة = الكتلة × الحجم|الكثافة = الوزن ÷ الحجم
+جسم غُمر في مخبار مدرج فارتفع من 100 سم3 إلى 110 سم3 فحجمه|10 سم3|5 سم3|100 سم3|110 سم3
+العلاقة الصحيحة للتحويل من السيلزيوس إلى الفهرنهايت|ف = 9/5×س + 32|ف = س+273|ف = 5/9×(س-32)|ف = س×5/9
+كثافة مادة 1700 كجم/م3 وكثافة الماء 1000 فإن الكثافة النسبية|1.7|0.17|17|1700
+الكتلة النوعية للجليسرين في المثال المحلول تساوي|1.26 جم/سم3|0.63 جم/سم3|1 جم/سم3|2.5 جم/سم3
+القدرة=200 وات، الكتلة=10كجم، العجلة=2م/ث²، السرعة=5م/ث فإن الكفاءة|50%|20%|40%|80%
+العصارة المعدية تهضم أساسًا|البروتينات|النشا|الدهون|الفيتامينات
+إنزيم الأميليز يحول النشا إلى|مالتوز|جلوكوز|سكروز|فركتوز
+عدد الكروموسومات في الخلايا الناتجة من انقسام خلية جسدية (G1)|46|23|92|24
+الهرمون الأنثوي الأساسي هو|الإستروجين|التستوستيرون|الأنسولين|الأدرينالين
+الحيوان المنوي ينضج ويُخزن في|البربخ|الخصية|البروستاتا|الحويصلة المنوية
+الهرمون المسؤول عن خروج البويضة بعد نضجها هو|LH|FSH|ADH|TSH
+هرمون الأوكسيتوسين مسؤول عن|انقباض الرحم وإدرار اللبن|خفض سكر الدم|زيادة النمو|تنظيم النوم
+الغدة الجار درقية تفرز|الباراثرمون|الثيروكسين|الأنسولين|الكالسيتونين
+الدم المؤكسج يخرج من القلب عبر|الشريان الأورطي (الأبهر)|الوريد الأجوف|الشريان الرئوي|الوريد الرئوي
+الصمام بين الأذين الأيسر والبطين الأيسر هو|ثنائي الشرفات (الميترالي)|ثلاثي الشرفات|الأورطي|الرئوي
+في الطور G1 من دورة الخلية|تنمو الخلية وتزداد العضيات|يتضاعف DNA|تنفصل الكروماتيدات|تنقسم الخلية
+عدد الكروموسومات في الخلايا الناتجة من الانقسام الميتوزي|يساوي عدد كروموسومات الخلية الأم|نصف العدد|ضعف العدد|ربع العدد
+الانقسام الميتوزي ينتج|خليتين متماثلتين|أربع خلايا|أربع خلايا مختلفة|خلية واحدة
+الانقسام الميوزي يحدث في|الخلايا الجنسية|الخلايا الجسدية|خلايا الجلد|خلايا الكبد
+الوحدة الأساسية في تركيب الكلية هي|النيفرون|الحويصلة الهوائية|الزغابة|الخلية العصبية
+أصغر وحدة تركيبية ووظيفية في الكائن الحي هي|الخلية|النسيج|العضو|الجهاز
+البلاستيدات الخضراء توجد في|الخلايا النباتية|الخلايا الحيوانية|البكتيريا|الفيروسات
+عملية البناء الضوئي تتم في|البلاستيدات الخضراء|الميتوكوندريا|النواة|الريبوسومات
+الميتوكوندريا مسؤولة عن|إنتاج الطاقة (ATP)|تصنيع البروتين|تخزين الماء|الانقسام الخلوي
+الريبوسومات هي مكان|تصنيع البروتين|التنفس الخلوي|البناء الضوئي|انقسام الخلية
+المادة الوراثية في الإنسان هي|DNA|RNA|ATP|ADP
+DNA يحمل المعلومات الوراثية في صورة|جينات|دهون|بروتينات|فيتامينات
+نسبة الأدينين 30% فإن نسبة الجوانين تساوي|20%|30%|40%|70%
+القاعدة النيتروجينية التي ترتبط مع الأدينين في DNA|الثايمين|الجوانين|السيتوزين|اليوراسيل
+اليوراسيل يوجد في|RNA|DNA|كليهما|لا يوجد في أي منهما
+إنزيم البيبسين يعمل في|المعدة|الفم|الأمعاء الدقيقة|الكبد
+العصارة الصفراوية تُفرز من|الكبد|المعدة|البنكرياس|الطحال
+البنكرياس يفرز هرمون|الأنسولين|الميلاتونين|الثيروكسين|الأدرينالين
+العضلات الهيكلية تعتبر عضلات|إرادية|لا إرادية|قلبية|ملساء
+العضلة الموجودة في القلب هي|قلبية|ملساء|هيكلية|إرادية
+أكبر عضو في جسم الإنسان هو|الجلد|الكبد|القلب|الرئة
+أكبر غدة في جسم الإنسان هي|الكبد|البنكرياس|الدرقية|النخامية
+المسؤول عن نقل الأكسجين في الدم هو|كرات الدم الحمراء|البلازما|الصفائح الدموية|كرات الدم البيضاء
+كرات الدم البيضاء وظيفتها|الدفاع عن الجسم|نقل الأكسجين|تجلط الدم|نقل الغذاء
+الصفائح الدموية مسؤولة عن|تجلط الدم|المناعة|نقل الأكسجين|الهضم
+أكبر حجرات القلب سمكًا هي|البطين الأيسر|الأذين الأيمن|الأذين الأيسر|البطين الأيمن
+التنفس الخلوي يحدث في|الميتوكوندريا|النواة|الريبوسومات|جهاز جولجي
+النبات يخزن الغذاء غالبًا في صورة|نشا|جلوكوز|بروتين|دهون
+أول خط دفاع في جسم الإنسان ضد الميكروبات هو|الجلد|كرات الدم البيضاء|الدم|الطحال
+تبادل الغازات في الرئتين يتم داخل|الحويصلات الهوائية|القصبة الهوائية|الشعب الهوائية|الحنجرة
+الشريان الذي ينقل الدم غير المؤكسج هو|الشريان الرئوي|الأورطي|التاجي|السباتي
+الوريد الذي ينقل الدم المؤكسج هو|الوريد الرئوي|الوريد الأجوف|الوريد البابي|جميع الأوردة
+العضو المسؤول عن تنقية الدم وتكوين البول هو|الكلية|الكبد|البنكرياس|المعدة
+الوحدة الوظيفية للكلية هي|النيفرون|الحويصلة|الزغابة|الكبيبة
+الهرمون المضاد لإدرار البول هو|ADH|الأنسولين|FSH|LH
+يُفرز هرمون ADH من|الفص الخلفي للغدة النخامية|الفص الأمامي للنخامية|الدرقية|الكظرية
+نقص إفراز الأنسولين يؤدي إلى|مرض السكري|الأنيميا|الكساح|تضخم الغدة الدرقية
+الغدة التي تُسمى سيدة الغدد الصماء هي|النخامية|الدرقية|الكظرية|البنكرياس
+الهرمون الذي يزيد معدل حرق الغذاء هو|الثيروكسين|الأنسولين|الميلاتونين|البرولاكتين
+نقص اليود يؤدي إلى|تضخم الغدة الدرقية|السكري|الأنيميا|هشاشة العظام
+يحدث الإخصاب في|قناة فالوب|الرحم|المبيض|المهبل
+عدد الكروموسومات في الأمشاج البشرية|23|46|92|44
+عدد الكروموسومات في الخلايا الجسدية|46|23|92|44
+العامل الذي يحدد جنس الجنين هو|الحيوان المنوي|البويضة|الرحم|المشيمة
+الكروموسومات الجنسية في الأنثى هي|XX|XY|YY|XO
+الكروموسومات الجنسية في الذكر هي|XY|XX|YY|XO
+المسؤول عن ظهور الصفات الوراثية هو|الجين|الهرمون|الريبوسوم|الإنزيم
+انتقال الصفات الوراثية من الآباء إلى الأبناء يسمى|الوراثة|التكاثر|الطفرة|الانقسام
+العضية المسؤولة عن التحكم في أنشطة الخلية هي|النواة|الريبوسوم|الميتوكوندريا|الفجوة العصارية
+المادة التي تعطي النبات اللون الأخضر هي|الكلوروفيل|الهيموجلوبين|الميلانين|الكاروتين
+النبات يحصل على ثاني أكسيد الكربون من خلال|الثغور|الجذور|اللحاء|الخشب
+الماء والأملاح المعدنية تنتقل في النبات خلال|الخشب|اللحاء|الثغور|البشرة
+الغذاء الجاهز ينتقل في النبات خلال|اللحاء|الخشب|الجذور|الثغور
+عملية فقد الماء من النبات في صورة بخار تسمى|النتح|التنفس|البناء الضوئي|الإدماع
+مصدر الطاقة في عملية البناء الضوئي هو|ضوء الشمس|حرارة الأرض|الماء|الأكسجين
+الغاز الذي يطلقه النبات أثناء البناء الضوئي هو|الأكسجين|ثاني أكسيد الكربون|النيتروجين|الهيدروجين
+العضو المسؤول عن امتصاص الماء والأملاح هو|الجذر|الساق|الورقة|الزهرة
+يتم تبادل الغازات في الورقة عن طريق|الثغور|اللحاء|الخشب|الكيوتكل
+الفيتامين المسؤول عن تجلط الدم هو|فيتامين ك|فيتامين أ|فيتامين د|فيتامين ج
+نقص فيتامين د يؤدي إلى|الكساح|الإسقربوط|الأنيميا|العشى الليلي
+نقص فيتامين ج يسبب|الإسقربوط|الكساح|لين العظام|البلاجرا
+نقص الحديد يؤدي إلى|الأنيميا|السكري|الكساح|تضخم الغدة الدرقية
+البروتينات تُهضم إلى|أحماض أمينية|أحماض دهنية|جلوكوز|جلسرين
+الدهون تُهضم إلى|أحماض دهنية وجلسرين|أحماض أمينية|جلوكوز|مالتوز
+أكبر جزء من الجهاز العصبي المركزي هو|المخ|المخيخ|النخاع المستطيل|الحبل الشوكي
+الوحدة التركيبية والوظيفية للجهاز العصبي هي|الخلية العصبية|النيفرون|كرات الدم الحمراء|العضلة
+المادة العازلة التي تغلف بعض الألياف العصبية هي|الميلين|الكلوروفيل|الكيراتين|الكولاجين
+العضو المسؤول عن حفظ الاتزان في جسم الإنسان هو|المخيخ|المخ|النخاع المستطيل|الحبل الشوكي
+الجهاز المسؤول عن إفراز الإنسولين هو|البنكرياس|الكبد|الطحال|المعدة
+العضو الذي يخزن الصفراء هو|المرارة|الكبد|البنكرياس|الطحال
+العضو الذي ينتج الصفراء هو|الكبد|المرارة|البنكرياس|الأمعاء الدقيقة
+عدد حجرات القلب في الإنسان هو|أربع حجرات|حجرتان|ثلاث حجرات|خمس حجرات
+أكبر وعاء دموي في الجسم هو|الشريان الأورطي (الأبهر)|الوريد الأجوف|الشريان الرئوي|الوريد الرئوي
+القلب يقع في|منتصف الصدر مائلًا لليسار|الجانب الأيمن من الصدر|منتصف البطن|الجانب الأيسر من البطن
+العضو المسؤول عن إنتاج كرات الدم الحمراء هو|نخاع العظم الأحمر|الطحال|الكبد|البنكرياس
+الخلايا المسؤولة عن تكوين الأجسام المضادة هي|الخلايا الليمفاوية|كرات الدم الحمراء|الصفائح الدموية|الخلايا العصبية
+الجهاز المسؤول عن نقل الأكسجين والغذاء إلى الخلايا هو|الجهاز الدوري|الجهاز الهضمي|الجهاز العصبي|الجهاز الإخراجي
+الفيروسات لا تتكاثر إلا|داخل الخلايا الحية|في الماء|في الهواء|في التربة
+البكتيريا كائنات|وحيدة الخلية|عديدة الخلايا|لا تحتوي على DNA|نباتات
+المضاد الحيوي يؤثر في|البكتيريا|الفيروسات|الفطريات فقط|جميع الميكروبات
+المناعة التي يكتسبها الإنسان بعد التطعيم تسمى|مناعة صناعية مكتسبة|مناعة طبيعية|مناعة وراثية|مناعة سلبية
+فصيلة الدم التي تُسمى المعطي العام هي|O-|A|B|AB
+فصيلة الدم التي تُسمى المستقبل العام هي|AB+|O|A|B
+العامل الريسوسي الموجب يُرمز له بـ|Rh+|Rh-|ABO|H
+أول عالم وضع قوانين الوراثة هو|مندل|داروين|باستير|روبرت هوك
+عدد أزواج الكروموسومات في الإنسان هو|23 زوجًا|46 زوجًا|22 زوجًا|44 زوجًا
+العضية التي تحتوي المادة الوراثية وتتحكم في أنشطة الخلية هي|النواة|جهاز جولجي|الريبوسوم|الميتوكوندريا`.trim().split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1)}}).filter(x=>x.q&&x.o.length>=2);
+const PER=30,N=5,T=30;
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sets=[],done=[],best=[],cur=-1,Q=[],ix=0,sc=0,ans=[],left=T,hd=null,lock=false,subscribed=false,pending=-1;
+try{subscribed=localStorage.getItem('bsb_sub')==='1'}catch(e){}
+$('bankN').textContent=RAW.length;
+function build(){const p=sh(RAW);sets=[];for(let i=0;i<N;i++){let c=p.slice(i*PER,(i+1)*PER);while(c.length<PER)c.push(p[Math.floor(Math.random()*p.length)]);sets.push(c.map(x=>({q:x.q,o:sh(x.o.map((t,k)=>({t,c:k===0})))})))}}
+let TT=T;
+const ADV=`مركب هيدروكربوني يخضع للقانون العام CnH2n ويحتوي على 10 ذرات هيدروجين، وعند إضافة ماء البروم إليه زال لونه البرتقالي. ما صيغته الجزيئية ونوع التفاعل الذي حدث؟|C5H10 وتفاعل إضافة|C5H10 وتفاعل إحلال|C5H12 وتفاعل إضافة|C4H10 وتفاعل إحلال
+عند هدرجة مول واحد من البروبين C3H6 هدرجة كاملة في وجود عامل حفاز، ما عدد مولات الهيدروجين المستهلكة واسم الناتج؟|مول واحد والناتج بروبان|مولان والناتج بروبان|مول واحد والناتج بروباين|مولان والناتج بروبين
+يحتوي مركب البروباين على رابطة ثلاثية، فكم مولًا من الهيدروجين يلزم لتحويل مول منه إلى ألكان مشبع، وما الناتج؟|مولان والناتج بروبان|مول واحد والناتج بروبان|مولان والناتج بروبين|ثلاثة مولات والناتج بروبان
+مركبان هيدروكربونيان: الأول صيغته C4H10 والثاني صيغته C4H8. أضيف ماء البروم إلى كل منهما على حدة، فأي العبارات الآتية صحيحة؟|يزول لون البروم مع الثاني فقط لأنه يحتوي رابطة ثنائية|يزول لون البروم مع الأول فقط لأنه مشبع|يزول لون البروم مع كليهما|لا يزول لون البروم مع أي منهما
+احترق ألكان في كمية محدودة من الأكسجين، فأي مجموعة من النواتج يمكن توقعها بدقة؟|H2O وCO2 مع CO أو C (سناج)|CO2 وH2O فقط|H2 فقط|O2 وH2O
+أي مجموعة من المركبات الآتية تمثل جميع أيزومرات السلسلة للمركب C5H12 تمثيلًا صحيحًا؟|البنتان العادي و2-ميثيل بيوتان و2،2-ثنائي ميثيل بروبان|البنتان العادي والبنتين و2-ميثيل بيوتان|البنتان العادي و2-ميثيل بيوتان فقط|البنتين و2-ميثيل بيوتين و2،2-ثنائي ميثيل بروبان
+في تفاعل استبدال إلكتروفيلي على حلقة البنزين ترتبط بالحلقة مجموعة النيترو NO2 الساحبة للإلكترونات، فإلى أي موضع توجه هذه المجموعة الاستبدال الجديد؟|ميتا|أورثو|بارا|أورثو وبارا
+جسم كتلته 10 كجم أثرت عليه قوة أكسبته عجلة 2 م/ث²، وكانت سرعته 5 م/ث، وقدرة الجهاز الذي يحركه 200 وات. ما كفاءة الجهاز علمًا بأن القدرة المفيدة = القوة × السرعة؟|50%|20%|40%|80%
+قطع جسم 80 مترًا في 10 ثوانٍ بسرعة منتظمة. ما المسافة التي يقطعها بنفس السرعة في 25 ثانية؟|200 متر|160 مترًا|250 مترًا|320 مترًا
+إناء فارغ كتلته 20 جم، وبعد ملئه بالماء أصبحت كتلته 70 جم، وبعد تفريغه وملئه بالجليسرين أصبحت 83 جم. ما كثافة الجليسرين علمًا بأن كثافة الماء 1 جم/سم³؟|1.26 جم/سم³|1.66 جم/سم³|0.63 جم/سم³|2.5 جم/سم³
+في دائرة تيار متردد تُحسب المفاعلة السعوية من العلاقة XC=1/(2πfC)، فإذا تضاعف تردد المصدر مع ثبات سعة المكثف فماذا يحدث للمفاعلة السعوية؟|تقل إلى النصف|تتضاعف|لا تتغير|تصبح أربعة أمثالها
+غُمر جسم كتلته 25 جم في مخبار مدرج به ماء، فارتفع مستوى الماء من 100 سم³ إلى 110 سم³. ما كثافة الجسم؟|2.5 جم/سم³|0.4 جم/سم³|10 جم/سم³|25 جم/سم³
+تكون كثافة الماء أعلى ما يمكن عند 4 درجات مئوية. ما قيمة هذه الدرجة بالكلفن وبالفهرنهايت على الترتيب؟|277 كلفن و39.2 فهرنهايت|273 كلفن و39.2 فهرنهايت|277 كلفن و32 فهرنهايت|280 كلفن و40 فهرنهايت
+اهتز جسم 15 ذبذبة كاملة في 30 ثانية. ما زمنه الدوري وما تردده على الترتيب؟|2 ثانية و0.5 هرتز|0.5 ثانية و2 هرتز|15 ثانية و30 هرتز|2 ثانية و2 هرتز
+خلية جسدية بشرية في الطور G1 انقسمت انقسامًا ميتوزيًا. كم عدد الكروموسومات في كل خلية ناتجة وكم عدد الخلايا الناتجة؟|46 كروموسومًا في كل خلية وعدد الخلايا اثنتان|23 كروموسومًا في كل خلية وعدد الخلايا اثنتان|46 كروموسومًا في كل خلية وعدد الخلايا أربع|23 كروموسومًا في كل خلية وعدد الخلايا أربع
+شريط DNA يحتوي على 200 زوج من القواعد، وتمثل نسبة الأدينين 20% من القواعد. ما عدد مجموعات الفوسفات في الشريط، وما نسبة السيتوزين؟|400 مجموعة فوسفات ونسبة السيتوزين 30%|400 مجموعة فوسفات ونسبة السيتوزين 20%|200 مجموعة فوسفات ونسبة السيتوزين 30%|800 مجموعة فوسفات ونسبة السيتوزين 20%
+امرأة تعاني من تضخم الغدة الدرقية وانخفاض معدل حرق الغذاء بسبب نقص عنصر في غذائها. ما العنصر المسبب والهرمون المتأثر؟|اليود وهرمون الثيروكسين|الحديد وهرمون الأنسولين|الكالسيوم وهرمون الباراثرمون|الصوديوم وهرمون الميلاتونين
+تتبع مسار الدم المؤكسج القادم من الرئتين: عبر أي وعاء يعود إلى القلب، ثم أي صمام يمر به إلى البطين الأيسر، ثم عبر أي وعاء يغادر القلب؟|الوريد الرئوي ثم الصمام الميترالي ثم الشريان الأورطي|الوريد الأجوف ثم ثلاثي الشرفات ثم الشريان الرئوي|الشريان الرئوي ثم الصمام الميترالي ثم الوريد الرئوي|الوريد الرئوي ثم ثلاثي الشرفات ثم الأورطي
+أي تتابع صحيح لمكان نضج وتخزين الحيوان المنوي، ومكان حدوث الإخصاب، والعامل الذي يحدد جنس الجنين؟|البربخ ثم قناة فالوب ثم الحيوان المنوي|الخصية ثم الرحم ثم البويضة|البربخ ثم الرحم ثم الحيوان المنوي|البروستاتا ثم قناة فالوب ثم البويضة
+في النبات الراقي، أي الأجوبة الآتية تصف بدقة مسار انتقال الماء والأملاح، ومسار الغذاء الجاهز، ومنفذ دخول ثاني أكسيد الكربون؟|الخشب ثم اللحاء ثم الثغور|اللحاء ثم الخشب ثم الثغور|الخشب ثم الخشب ثم الجذور|اللحاء ثم اللحاء ثم الثغور`.trim().split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1)}});
+sets[N]=sh(ADV).map(x=>({q:x.q,o:sh(x.o.map((t,k)=>({t,c:k===0})))}));
+const names=['كيمياء وأحياء','فيزياء وحاسب','عربي وتربية','أحياء شاملة','مراجعة شاملة'];
+function grid(){$('examGrid').innerHTML='';for(let i=0;i<=N;i++){const adv=i===N;const d=document.createElement('div');d.className='exam';d.innerHTML=`<div class="n">${adv?'★':i+1}</div><h3>${adv?'النموذج المتقدم':'الاختبار '+(i+1)}</h3><div class="meta">${adv?ADV.length+' سؤال طويل وصعب · 60 ثانية / سؤال':'30 سؤال · 30 ثانية / سؤال'}</div><div class="chips"><span>كيمياء</span><span>أحياء</span><span>فيزياء</span></div><div class="score">${done[i]?'آخر نتيجة: '+best[i]+' / '+(adv?ADV.length:30):''}</div><button class="btn btn-pri">${done[i]?'إعادة الاختبار':'ابدأ الاختبار'}</button>`;d.querySelector('button').onclick=()=>want(i);$('examGrid').appendChild(d)}}
+grid();
+function want(i){if(subscribed){start(i)}else{pending=i;$('gate').classList.add('show')}}
+$('subDone').onclick=()=>{subscribed=true;try{localStorage.setItem('bsb_sub','1')}catch(e){}$('gate').classList.remove('show');start(pending)};
+$('gateClose').onclick=()=>$('gate').classList.remove('show');
+function start(i){cur=i;TT=i===N?60:T;Q=sets[i];ix=0;sc=0;ans=[];$('quiz').classList.add('show');$('qView').classList.remove('hidden');$('rView').classList.add('hidden');window.scrollTo(0,0);show()}
+function show(){lock=false;const it=Q[ix];$('qc').textContent=`السؤال ${ix+1} / ${Q.length}`;$('pf').style.width=(ix/Q.length*100)+'%';$('qt').textContent=it.q;$('opts').innerHTML='';const L=['أ','ب','ج','د'];it.o.forEach((o,k)=>{const e=document.createElement('div');e.className='opt';e.innerHTML=`<b>${L[k]}</b><span>${o.t}</span>`;e.onclick=()=>pick(k);$('opts').appendChild(e)});timer()}
+function timer(){clearInterval(hd);left=TT;$('tn').textContent=left;const f=$('tf');f.style.transition='none';f.style.width='100%';$('tb').classList.remove('warn');$('tm').classList.remove('warn');requestAnimationFrame(()=>f.style.transition='');hd=setInterval(()=>{left--;$('tn').textContent=left;f.style.width=(left/TT*100)+'%';if(left<=8){$('tb').classList.add('warn');$('tm').classList.add('warn')}if(left<=0){clearInterval(hd);pick(-1)}},1000)}
+function pick(k){if(lock)return;lock=true;clearInterval(hd);const it=Q[ix],ci=it.o.findIndex(o=>o.c);document.querySelectorAll('#opts .opt').forEach((e,j)=>{e.classList.add('lock');if(j===ci)e.classList.add('ok');else if(j===k)e.classList.add('bad')});const ok=k===ci;if(ok)sc++;ans.push({q:it.q,ch:k>=0?it.o[k].t:'(لم تجب)',co:it.o[ci].t,ok});setTimeout(()=>{ix++;ix<Q.length?show():fin()},700)}
+function fin(){clearInterval(hd);done[cur]=true;if(best[cur]==null||sc>best[cur])best[cur]=sc;$('qView').classList.add('hidden');$('rView').classList.remove('hidden');const p=Math.round(sc/Q.length*100);$('ring').style.setProperty('--p',p);$('rp').textContent=p+'%';$('rTitle').textContent=cur===N?'النموذج المتقدم – النتيجة':`الاختبار ${cur+1} – النتيجة`;$('rMsg').textContent=`${sc} من ${Q.length} إجابة صحيحة`;$('rSub').textContent=p>=85?'ممتاز! مستواك جاهز للاختبار الحقيقي.':p>=60?'جيد، تحتاج لمزيد من المراجعة.':'ذاكر أكثر وأعد المحاولة.';$('rv').classList.remove('show');$('rv').innerHTML=ans.map((a,i)=>`<div class="ri"><b>${i+1}. ${a.q}</b><div class="a ${a.ok?'':'x'}">إجابتك: ${a.ch}</div>${a.ok?'':`<div class="a">الصحيحة: ${a.co}</div>`}</div>`).join('');window.scrollTo(0,0)}
+$('rvBtn').onclick=()=>$('rv').classList.toggle('show');
+$('homeBtn').onclick=()=>{$('quiz').classList.remove('show');grid();location.hash='exams'};
+function theme(t){document.documentElement.setAttribute('data-theme',t);$('themeBtn').textContent=t==='dark'?'☀️':'🌙'}
+$('themeBtn').onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';theme(t);try{localStorage.setItem('bsb_theme',t)}catch(e){}};
+try{const t=localStorage.getItem('bsb_theme');if(t)theme(t)}catch(e){}
+</script>
+</body>
+</html>
